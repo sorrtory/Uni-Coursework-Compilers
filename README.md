@@ -69,15 +69,18 @@ just run --trace-runtime --trace-vm tests/cases/receive_cycle.go
 ## Тесты
 
 ```sh
-just test      # все автономные тесты
-just check     # форматирование, Clippy и тесты
-just compare   # сравнение с Go
+just test       # основные тесты
+just check      # форматирование, Clippy и тесты
+just compare    # сравнение с Go
+just mutations  # пять опытов с изменённой ВМ
 
 cargo test --lib -- vm::
 cargo test --test goroutines
 ```
 
 Для [сравнения с Go](TESTING.md) через `just compare` нужны Go с 64-разрядным `int` и GNU `timeout`. Остальные проверки работают без Go.
+
+Для [мутационного тестирования](TESTING.md#мутационное-тестирование-вм) нужны Bash, Git и GNU Coreutils. Команда `just mutations` применяет пять патчей по одному во временной копии и проверяет, какой тест обнаружил каждую ошибку. Без `just` те же опыты запускаются командой `bash scripts/mutations.sh`.
 
 ## Карта файлов
 
@@ -86,6 +89,8 @@ Uni-Coursework-Compilers/
 ├── justfile                             Команды сборки, запуска и проверки
 ├── Cargo.toml, Cargo.lock, .gitignore   Пакет, версии зависимостей и исключения Git
 ├── TESTING.md                           Протокол испытаний
+├── mutations/                           Пять патчей для ВМ
+├── scripts/mutations.sh                 Запуск мутационных тестов
 ├── examples/
 │   └── transfer.go, pipeline.go         Передача числа и конвейер горутин
 ├── src/
@@ -120,6 +125,7 @@ Uni-Coursework-Compilers/
 └── tests/
     ├── compiler_cli.rs                  Интеграционные тесты CLI и сравнение с Go
     ├── goroutines.rs                    Сквозные проверки горутин и каналов
+    ├── mutations.rs                     Проверка сценария мутационного тестирования
     └── cases/                           Программы для испытаний через CLI
 ```
 

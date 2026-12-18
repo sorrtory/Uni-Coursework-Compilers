@@ -1,0 +1,7 @@
+--- a/src/vm.rs
++++ b/src/vm.rs
+@@ -44,3 +44,3 @@
+                 if id == initial {
+-                    return Ok(());
++                    continue;
+                 }

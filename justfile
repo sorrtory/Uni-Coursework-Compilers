@@ -9,6 +9,10 @@ compare:
     go version
     cargo test --test compiler_cli -- --ignored --exact compare_with_go --nocapture
 
+# Проверить тесты горутин на пяти изменениях ВМ.
+mutations:
+    @bash scripts/mutations.sh
+
 # Отформатировать Rust-код.
 fmt:
     cargo fmt

@@ -1,0 +1,6 @@
+--- a/src/vm/interpreter.rs
++++ b/src/vm/interpreter.rs
+@@ -11,2 +11,3 @@
+ pub(super) fn deliver(receiver: &mut Frame, value: i64) {
++    receiver.stack.clear();
+     receiver.stack.push(Value::Int(value));

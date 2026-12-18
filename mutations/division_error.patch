@@ -1,0 +1,7 @@
+--- a/src/vm/interpreter.rs
++++ b/src/vm/interpreter.rs
+@@ -60,3 +60,3 @@
+                     Mul => a.wrapping_mul(b),
+-                    Div if b == 0 => return Err("деление на ноль".into()),
++                    Div if b == 0 => return Err("взаимная блокировка".into()),
+                     Div => a.wrapping_div(b),

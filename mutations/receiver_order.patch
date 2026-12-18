@@ -1,0 +1,7 @@
+--- a/src/vm/runtime/channel.rs
++++ b/src/vm/runtime/channel.rs
+@@ -29,3 +29,3 @@
+         let mut channel = self.0.borrow_mut();
+-        let receiver = channel.receivers.pop_front();
++        let receiver = channel.receivers.pop_back();
+         if receiver.is_none() {
